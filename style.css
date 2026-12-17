@@ -17,3 +17,5 @@ progress{width:40%;accent-color:#60ece8}
 meter{width:16%}
 @media(max-height:680px){header{top:5dvh}main{top:66dvh}p{margin-bottom:6px}.link{height:32px;margin:0 auto}section{padding:4px;margin-bottom:6px}}
 @media(max-height:480px){header{top:2dvh}strong{display:none}main{top:65dvh}p{line-height:1.2}button,.link{display:inline-flex;min-width:auto;padding:0 12px}}
+.sound{position:fixed;top:14px;right:14px;z-index:2;min-width:auto;height:36px;padding:0 14px;font-size:.8em;background:#bbcfff22;color:#dbe7ff;box-shadow:none;border:1px solid #badeff40}
+main button+button{margin-top:10px}
