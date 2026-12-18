@@ -12,8 +12,8 @@ button{border:none;border-radius:50px;display:flex;align-items:center;justify-co
 button:hover{filter:brightness(1.1)}
 button:active{transform:translateY(2px)}
 .link{background:none;box-shadow:none;color:#becce5;font-size:.82em;height:42px;margin-top:6px;text-decoration:underline;text-underline-offset:5px}
-section{display:flex;align-items:center;justify-content:center;gap:10px;background:#bbcfff16;border:1px solid #badeff40;border-radius:25px;margin:0 auto 1.6dvh;width:min(88%,400px);padding:10px;font-weight:bold}
-progress{width:40%;accent-color:#60ece8}
+section{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;background:#bbcfff16;border:1px solid #badeff40;border-radius:25px;margin:0 auto 1.6dvh;width:min(92%,540px);padding:10px;font-weight:bold}
+progress{width:min(34%,160px);accent-color:#60ece8}
 meter{width:16%}
 @media(max-height:680px){header{top:5dvh}main{top:66dvh}p{margin-bottom:6px}.link{height:32px;margin:0 auto}section{padding:4px;margin-bottom:6px}}
 @media(max-height:480px){header{top:2dvh}strong{display:none}main{top:65dvh}p{line-height:1.2}button,.link{display:inline-flex;min-width:auto;padding:0 12px}}

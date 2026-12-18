@@ -13,8 +13,10 @@ https://wata1611.github.io/karakara-planet/
 
 スマホ・PCブラウザ対応。マイクはHTTPS（上記URL）またはlocalhostで動作します。
 
+発表スライド：https://wata1611.github.io/karakara-planet/slides.html
+
 ## アピールポイント
-- **テーマの二重解釈**：カラカラに乾いた星を、喉がカラカラになるまで声を出して救う
+- **テーマの二重解釈**：カラカラに乾いた星を、喉がカラカラになるまで声を出して救う。湿度が上がるほど「喉カラカラ度」も上がり、達成タイムも記録される
 - **説明不要の体験**：「星に向かって声を出してください」の一言で始まる
 - **変化が目に見える**：茶色→青緑、海・雲・緑・開花・虹まで湿度で段階変化（カラカラ→しっとり→うるおってきた→みどりの星→満開）
 - **声に連動する雨音**：雨の強さに合わせて雨音の音量も変化し、達成時には小さなファンファーレ
@@ -41,7 +43,7 @@ https://wata1611.github.io/karakara-planet/
 - Vite + React + TypeScript
 - Canvas 2D（惑星・星空・雨パーティクル・虹の描画、湿度で色補間）
 - Web Audio API（getUserMedia + AnalyserNode、RMSで声量取得／ノイズ＋フィルタで雨音を合成、達成音はオシレータ）
-- GitHub Pages（GitHub Actionsでpush時に自動ビルド＆公開、vite base: './'）
+- GitHub Pages（ビルド成果物を `gh-pages` ブランチへpushして公開、vite base: './'）
 
 ## ローカル起動
 ```bash

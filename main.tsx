@@ -54,6 +54,8 @@ function App(){
  const [level,meter]=useState(0)
  const [soundOn,setSoundOn]=useState(true)
  const [copied,setCopied]=useState(false)
+ const [seconds,setSeconds]=useState(0)
+ const startedAt=useRef(0)
  const soundOnRef=useRef(true)
  const sound=useRef<ReturnType<typeof createSound>|null>(null)
  sound.current??=createSound()
@@ -64,7 +66,7 @@ function App(){
   control.stop()
   control.held=false
   control.until=0
-  if(next==='intro')setCopied(false)
+  if(next==='intro'){setCopied(false);startedAt.current=0;setSeconds(0)}
   set(next)
  }
  function toggleSound(){
@@ -74,7 +76,7 @@ function App(){
   else sound.current!.rain(0,false)
  }
  async function share(){
-  const text='KARAKARA PLANETで星を潤しました。星は潤いました。あなたの喉はカラカラです。 #KARAKARA_PLANET'
+  const text=`KARAKARA PLANETで${seconds?`${seconds}秒かけて`:''}星を潤しました。星は潤いました。あなたの喉はカラカラです。 #KARAKARA_PLANET`
   const url=location.href
   try{
    if(navigator.share){await navigator.share({title:'KARAKARA PLANET',text,url});return}
@@ -123,6 +125,8 @@ function App(){
    const power=mode==='mic'?control.read():mode==='tap'&&(control.held||now<control.until)?.85:0
    if(mode==='intro')progress.current=0
    if(mode==='mic'||mode==='tap'){
+    if(power&&!startedAt.current)startedAt.current=now
+    if(startedAt.current)setSeconds(Math.max(1,Math.round((now-startedAt.current)/1000)))
     progress.current=Math.max(0,Math.min(1,progress.current+dt*(power?power*.12:-.005)))
     if(progress.current===1){sound.current!.chime(soundOnRef.current);change('done')}
    }
@@ -145,11 +149,11 @@ function App(){
  <header><h1>KARAKARA <span>PLANET</span></h1>
  <strong>声で潤す、ぼくらの星。</strong></header>
  <main>
- <p aria-live="polite">{done?<>星は潤いました。あなたの喉はカラカラです。<br/>お水をひと口、どうぞ。</>:mode==='intro'?<>カラカラの星に、声を届けよう。<br/>あなたの声が雨になり、星を潤します。</>:mode==='waiting'?'マイクの許可を待っています…':<>{stageCopy(humidity)}<br/>{mode==='tap'?'長押しでも、連続タップでも、雨が降るよ。':'星に向かって「あー」と声を出してみよう。'}</>}</p>
+ <p aria-live="polite">{done?<>星は潤いました。あなたの喉はカラカラです。{seconds?`（${seconds}秒）`:''}<br/>お水をひと口、どうぞ。</>:mode==='intro'?<>カラカラの星に、声を届けよう。<br/>あなたの声が雨になり、星を潤します。</>:mode==='waiting'?'マイクの許可を待っています…':<>{stageCopy(humidity)}<br/>{mode==='tap'?'長押しでも、連続タップでも、雨が降るよ。':'星に向かって「あー」と声を出してみよう。'}</>}</p>
  {mode==='intro'?<>
  <button onClick={start}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-3 0h6"/></svg>声で潤す</button>
  <button className="link" onClick={()=>{sound.current!.unlock();change('tap')}}>マイクを使わずに遊ぶ</button></>:<>
- {mode!=='waiting'&&<section>{humidity>=100?'満開':humidity>=75?'みどりの星':humidity>=50?'うるおってきた':humidity>=25?'しっとり':'カラカラ'}　湿度 {humidity}%<progress value={humidity} max="100" aria-label="湿度"/>{mode==='mic'&&<>音量 <meter value={level} max="100" aria-label="音量"/></>}</section>}
+ {mode!=='waiting'&&<section>{humidity>=100?'満開':humidity>=75?'みどりの星':humidity>=50?'うるおってきた':humidity>=25?'しっとり':'カラカラ'}　湿度 {humidity}%<progress value={humidity} max="100" aria-label="湿度"/>喉カラカラ度 {humidity}%{mode==='mic'&&<>音量 <meter value={level} max="100" aria-label="音量"/></>}</section>}
  {mode==='tap'&&<button aria-label="タップで雨を降らせる" onPointerDown={e=>{sound.current!.unlock();e.currentTarget.setPointerCapture(e.pointerId);control.held=true}} onLostPointerCapture={()=>control.held=false} onClick={()=>control.until=performance.now()+350} onContextMenu={e=>e.preventDefault()}>タップで雨を降らせる</button>}
  {(mode==='waiting'||mode==='mic')&&<button className="link" onClick={()=>change('tap')}>タップで雨を降らせる</button>}
  {done&&<button onClick={share}>{copied?'コピーしました':'結果をシェア'}</button>}

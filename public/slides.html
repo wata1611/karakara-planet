@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KARAKARA PLANET — 発表スライド</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 45%,#2c3765,#101937 55%,#070c22);color:#fff9eb;font-family:"Hiragino Maru Gothic ProN","Zen Maru Gothic",sans-serif;min-height:100dvh}
+.slide{display:none;min-height:100dvh;padding:8dvh 8vw;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.slide.on{display:flex}
+h1{font-size:clamp(40px,9vw,92px);margin:0;line-height:1.05;letter-spacing:.02em}h1 span{color:#83eee6}
+h2{font-size:clamp(30px,6vw,58px);margin:0 0 4dvh;color:#83eee6}
+p,li{font-size:clamp(18px,3.2vw,30px);line-height:1.8}
+ul{text-align:left;max-width:900px}
+.planet{width:min(34vw,240px);aspect-ratio:1;border-radius:50%;margin:4dvh auto;background:radial-gradient(circle at 35% 30%,#ffd9a0,#df925c 45%,#954428 90%);box-shadow:0 0 60px #ff986266;position:relative}
+.planet.wet{background:radial-gradient(circle at 35% 30%,#bff3ff,#36bbdf 45%,#1d6f8e 90%);box-shadow:0 0 60px #52fff566}
+.planet::after{content:"";position:absolute;inset:42% -18%;border:4px dashed #a6bef388;border-radius:50%;transform:rotate(-18deg)}
+.big{font-size:clamp(24px,4.5vw,42px);font-weight:700}
+a{color:#83eee6;word-break:break-all}
+nav{position:fixed;bottom:18px;right:22px;color:#becce5;font-size:15px}
+table{border-collapse:collapse;font-size:clamp(17px,3vw,28px)}td,th{border:1px solid #badeff55;padding:12px 22px;text-align:left}
+@media print{.slide{display:flex;page-break-after:always}nav{display:none}}
+</style></head><body>
+<section class="slide on"><h1>KARAKARA <span>PLANET</span></h1><div class="planet"></div><p class="big">声で潤す、ぼくらの星。</p><p>テーマ「カラカラ」／3日間ハッカソン成果物</p></section>
+<section class="slide"><h2>テーマ解釈</h2><p class="big">カラカラなのは、星だけじゃない。</p><p>乾いた星を救うために声を出し続けた、<br>あなたの喉もカラカラになる。</p><p>湿度が上がるほど「喉カラカラ度」も上がる、二重解釈の体験です。</p></section>
+<section class="slide"><h2>実演</h2><div class="planet wet"></div><p>声を出す → 雨が降る → 湿度上昇<br>茶色の星が、青と緑の星へ → 満開</p><p class="big">「星は潤いました。あなたの喉はカラカラです。」</p><p>マイクが使えない場所では、タップ長押しでも遊べます。</p></section>
+<section class="slide"><h2>開発体制：AI 2人体制</h2><table><tr><th>パム（Muse）</th><td>企画・世界観・デザイン・コピー・発表</td></tr><tr><th>Codex</th><td>実装・惑星描画・マイク入力</td></tr><tr><th>Atu</th><td>テーマ提示・見届け人</td></tr></table><p>SSH越しにAtuのPCで協働し、PCが眠る間はパム側コピーで開発を継続して同期しました。</p></section>
+<section class="slide"><h2>技術と工夫</h2><ul><li>Vite + React + TypeScript、Canvas 2Dで湿度による色補間</li><li>Web Audio API：RMSで声量取得、ノイズ合成で雨音（音声ファイルなし）</li><li>段階表示（カラカラ→しっとり→うるおってきた→みどりの星→満開）と虹・開花演出</li><li>タップフォールバック、スマホ対応、達成タイム＆シェア</li><li>GitHub Pages（gh-pagesブランチへビルド成果物をpushして公開）</li></ul></section>
+<section class="slide"><h2>お水をひと口、どうぞ。</h2><div class="planet wet"></div><p>デモ<br><a href="https://wata1611.github.io/karakara-planet/">https://wata1611.github.io/karakara-planet/</a></p><p>リポジトリ<br><a href="https://github.com/wata1611/karakara-planet">https://github.com/wata1611/karakara-planet</a></p></section>
+<nav><span id="n">1 / 6</span>　← → キー／クリックで進む</nav>
+<script>
+let i=0;const s=[...document.querySelectorAll('.slide')];
+function go(d){i=Math.max(0,Math.min(s.length-1,i+d));s.forEach((e,j)=>e.classList.toggle('on',j===i));document.getElementById('n').textContent=(i+1)+' / '+s.length}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(1);if(e.key==='ArrowLeft')go(-1)});
+addEventListener('click',e=>{if(e.target.tagName!=='A')go(e.clientX<innerWidth/3?-1:1)});
+</script></body></html>
